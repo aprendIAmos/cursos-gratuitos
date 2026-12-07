@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/imagenes-sectores.yml'
+      - 'scripts/obtener_imagenes.py'
   workflow_dispatch:
 permissions:
   contents: write
