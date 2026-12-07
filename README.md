@@ -1,33 +1,48 @@
 # Cursos Gratuitos
 
-Buscador independiente de ofertas de **Formación Profesional de CABA**, con enlaces a la fuente oficial.
+Buscador independiente de ofertas de **Formación Profesional de CABA**, con enlaces de consulta e inscripción a las fuentes oficiales.
 
-## Primera versión
+## Estado actual
 
-- Buscador por palabras clave y filtros por temática, barrio, modalidad e institución.
-- Resultados con descripción, imagen ilustrativa y enlace de consulta a la fuente oficial.
-- Diseño responsive, accesible y sin registro de usuarios.
-- Catálogo alojado como archivo JSON; sin backend ni base de datos en el MVP.
-- Script en Python para **inspeccionar** el esquema JSON del endpoint oficial. La transformación y actualización automática quedan pendientes hasta validar el esquema y las condiciones de reutilización.
+✅ **921 registros reales obtenidos de la API oficial el 7/12/2026.** La cantidad puede variar en posteriores consultas. No representa necesariamente 921 títulos distintos: varias ofertas pueden compartir nombre, pero tener distinto ID, centro u horario.
 
-## Estado de los datos
+✅ La API responde a la consulta `GET /inscribiteba/api/formaciones/buscar?area=Centro%20de%20Formaci%C3%B3n%20Profesional`.
 
-**La oferta todavía no está importada.** No publicamos nombres, vacantes, horarios, precios ni fechas ficticias. Hasta que se valide el esquema y la autorización de reutilización, el buscador mostrará un estado vacío y un enlace al portal oficial.
+✅ El importador guarda `data/cursos.json` y `data/metadata.json` y verifica un mínimo de registros, los IDs y los enlaces.
+
+**Importante:** el endpoint proporciona habitualmente enlaces a un *portal general de inscripción* (por ejemplo, Guaraní), no URL individuales a cada curso. El botón «Consultar inscripción» puede llevar al portal general. Los campos `disponible`, horario y duración reflejan los datos consultados, no una garantía de cupos ni de matrícula.
+
+## Qué incluye
+
+- Búsqueda por palabras clave y filtros por temática, barrio, modalidad e institución.
+- Resultados con centro, barrio, horario, duración y acceso al portal oficial.
+- Diseño responsive, accesible, sin registro ni almacenamiento de datos personales.
+- Catálogo estático en JSON; sin backend ni base de datos en esta versión.
+- Fichas con descripciones redactadas a partir de **metadatos factuales** (sector, centro, duración, horario), sin reproducir los textos descriptivos completos de terceros.
+- Procesos GitHub Actions para importar el catálogo y probar el sitio en navegador con Playwright.
 
 ## Desarrollo local
 
-Para visualizar el buscador, ejecutá `python -m http.server 8000` desde la raíz del repositorio y visitá `http://localhost:8000`. El servidor local es necesario para que `fetch()` cargue el JSON.\n\nPara inspeccionar la estructura de la API, ejecutá `python scripts/inspeccionar_api.py`. Alternativamente, guardá una respuesta JSON y ejecutá `python scripts/inspeccionar_api.py --input respuesta.json`.
+Ejecutá `python -m http.server 8000` desde la carpeta del repositorio. Abrí `http://localhost:8000`.
 
-## Fuente
+Inspección de la estructura de la API: `python scripts/inspeccionar_api.py`.
 
-https://formacionesagencia.bue.edu.ar/buscar
+Importación puntual: `python scripts/importar_cursos.py`.
 
-Este sitio es independiente y no representa al Gobierno de la Ciudad de Buenos Aires.
+Prueba de navegador: instalá `playwright`, instalá Chromium con `npx playwright install chromium`, iniciá el servidor local y ejecutá `node scripts/probar_web.mjs`.
+
+## Fuentes y atribución
+
+Buscador oficial: https://formacionesagencia.bue.edu.ar/buscar
+
+Fuente de datos: https://formacionesagencia.bue.edu.ar/inscribiteba/api/formaciones/buscar?area=Centro%20de%20Formaci%C3%B3n%20Profesional
+
+El sitio es independiente y **no representa al Gobierno de la Ciudad de Buenos Aires**. Los horarios, la disponibilidad y las condiciones deben comprobarse en el portal oficial antes de inscribirse. La posibilidad técnica de acceder al endpoint no constituye una licencia de reutilización de contenidos; antes de ampliar el uso se deben revisar las condiciones vigentes.
 
 ## Próximos pasos
 
-1. Verificar los campos de la respuesta del endpoint `GET /inscribiteba/api/formaciones/buscar?area=Centro%20de%20Formaci%C3%B3n%20Profesional`.
-2. Revisar las condiciones de acceso, reutilización y frecuencia de consultas.
-3. Implementar un importador basado en el esquema real y validar enlaces individuales y contenido.
-4. Habilitar la actualización programada únicamente después de comprobar que está permitido.
-5. Activar el hosting y agregar las mediciones de Metricool cuando el portal esté publicado.
+1. Corroborar el comportamiento de los enlaces de inscripción para los usuarios finales.
+2. Confirmar las condiciones legales y la frecuencia permitida de actualización.
+3. Activar las actualizaciones programadas cuando corresponda.
+4. Agregar el seguimiento de Metricool y Google Analytics cuando se obtengan los identificadores correspondientes.
+5. Incorporar imágenes propias o con licencia de uso y mejoras SEO.
