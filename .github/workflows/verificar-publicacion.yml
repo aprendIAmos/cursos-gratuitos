@@ -1,0 +1,35 @@
+name: Comprobar publicación de GitHub Pages
+on:
+  push:
+    paths:
+      - '.github/workflows/verificar-publicacion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verificar HTML y catálogo público
+        run: |
+          python3 - <<'PY'
+          import json, time
+          from urllib.request import urlopen, Request
+          base="https://aprendiamos.github.io/cursos-gratuitos/"
+          for attempt in range(1,7):
+              try:
+                  with urlopen(Request(base+"data/cursos.json", headers={"User-Agent":"CursosGratuitosSmokeTest/1.0"}), timeout=20) as r:
+                      items=json.load(r)
+                  with urlopen(base, timeout=20) as r:
+                      html=r.read().decode("utf-8")
+                  assert len(items)>=900, f"Catálogo incompleto: {len(items)}"
+                  assert 'id="search"' in html and 'id="cards"' in html, "Falta el buscador"
+                  print("PUBLICADO OK:",len(items),"cursos, HTML y JSON accesibles vía HTTPS")
+                  break
+              except Exception as e:
+                  print("Intento",attempt,":",str(e))
+                  if attempt==6:
+                      raise
+                  time.sleep(10)
+          PY
