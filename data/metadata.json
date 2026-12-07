@@ -1,0 +1,8 @@
+{
+  "source": "https://formacionesagencia.bue.edu.ar/buscar",
+  "api": "https://formacionesagencia.bue.edu.ar/inscribiteba/api/formaciones/buscar",
+  "count": 921,
+  "updated_at_utc": "2026-12-07T14:49:23.301890+00:00",
+  "sha256": "3f40e1fb1c717872d97b205f5606e532346df2a701a2f36c890580144c8ace9d",
+  "notes": "Catálogo informativo independiente; los horarios, disponibilidad e inscripciones deben verificarse en la fuente oficial."
+}
