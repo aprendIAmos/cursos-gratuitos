@@ -8,7 +8,7 @@ Buscador independiente de ofertas de **Formación Profesional de CABA**, con enl
 - Resultados con descripción, imagen ilustrativa y enlace de consulta a la fuente oficial.
 - Diseño responsive, accesible y sin registro de usuarios.
 - Catálogo alojado como archivo JSON; sin backend ni base de datos en el MVP.
-- Script en Python para consultar el endpoint oficial y transformar su respuesta, sujeto a verificación de las condiciones de reutilización.
+- Script en Python para **inspeccionar** el esquema JSON del endpoint oficial. La transformación y actualización automática quedan pendientes hasta validar el esquema y las condiciones de reutilización.
 
 ## Estado de los datos
 
@@ -16,7 +16,7 @@ Buscador independiente de ofertas de **Formación Profesional de CABA**, con enl
 
 ## Desarrollo local
 
-Abrí `index.html` en tu navegador (o ejecutá `python -m http.server 8000`). En el segundo caso, visitá `http://localhost:8000`.
+Para visualizar el buscador, ejecutá `python -m http.server 8000` desde la raíz del repositorio y visitá `http://localhost:8000`. El servidor local es necesario para que `fetch()` cargue el JSON.\n\nPara inspeccionar la estructura de la API, ejecutá `python scripts/inspeccionar_api.py`. Alternativamente, guardá una respuesta JSON y ejecutá `python scripts/inspeccionar_api.py --input respuesta.json`.
 
 ## Fuente
 
@@ -28,6 +28,6 @@ Este sitio es independiente y no representa al Gobierno de la Ciudad de Buenos A
 
 1. Verificar los campos de la respuesta del endpoint `GET /inscribiteba/api/formaciones/buscar?area=Centro%20de%20Formaci%C3%B3n%20Profesional`.
 2. Revisar las condiciones de acceso, reutilización y frecuencia de consultas.
-3. Completar el mapeo de campos del script `scripts/importar_cursos.py` y validar enlaces individuales.
+3. Implementar un importador basado en el esquema real y validar enlaces individuales y contenido.
 4. Habilitar la actualización programada únicamente después de comprobar que está permitido.
 5. Activar el hosting y agregar las mediciones de Metricool cuando el portal esté publicado.
