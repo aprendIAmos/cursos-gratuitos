@@ -39,10 +39,12 @@ try {
   console.log("TRACKER_RESPONSES:",JSON.stringify(responses));
   console.log("EVENT_REQUESTS_FINISHED:",finished.length);
   console.log("JAVASCRIPT_ERRORS:",JSON.stringify(errors));
-  console.log("GTM_PRESENT:",await page.evaluate(() => Boolean(window.google_tag_manager && window.google_tag_manager["GTM-PXXN7CVH"])));
+  console.log("GTM_REQUESTS:",scripts.filter(url=>url.includes("/gtm.js")).length);
   console.log("GA_DATA_LAYER:",JSON.stringify(await page.evaluate(() => (window.dataLayer||[]).slice(0,8).map(item => {try{return JSON.stringify(item).slice(0,350)}catch{return String(item)}}))));
   if (response.status() !== 200) throw Error("La página no respondió 200");
   if (!scripts.some(url=>url.includes("gtag/js?id=G-4L8BYH47Q7"))) throw Error("No se solicitó el script gtag/js");
+  if (scripts.some(url=>url.includes("/gtm.js"))) throw Error("Se detectó un contenedor GTM");
+  if (!responses.some(x=>x.service.includes("/g/collect") && x.status===204)) throw Error("No se observó respuesta HTTP 204 de GA4");
   if (sent.length === 0) throw Error("No se detectaron solicitudes de eventos a Google Analytics");
   console.log("RESULTADO_GA4: script descargado y solicitud de evento observada (no confirma recepción en la propiedad).");
 } finally {
