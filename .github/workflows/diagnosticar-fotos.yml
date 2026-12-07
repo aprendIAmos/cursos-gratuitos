@@ -1,0 +1,15 @@
+name: Diagnosticar fotos
+on:
+  push:
+    paths:
+      - '.github/workflows/diagnosticar-fotos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/diagnosticar_fotos.py
