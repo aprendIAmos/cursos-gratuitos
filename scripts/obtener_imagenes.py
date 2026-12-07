@@ -17,17 +17,17 @@ CREDITS = ROOT / "data" / "creditos-imagenes.json"
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "CursosGratuitos/0.1 (https://github.com/aprendIAmos/cursos-gratuitos; educational image attribution)", "Accept": "application/json"}
 QUERIES = {
-    "informatica": "computer programming classroom students",
+    "informatica": "coding computer laptop programming students 2023",
     "diseno": "graphic design computer studio",
     "construccion": "carpenter woodworking workshop",
-    "administracion": "office workers computers",
+    "administracion": "modern office meeting people laptops",
     "gastronomia": "cooking culinary school kitchen",
     "energia": "electrician electrical wiring",
     "industria": "industrial manufacturing lathe",
-    "salud": "nursing medical training",
-    "tecnologia": "robotics electronics workshop",
-    "automotriz": "automobile mechanic workshop",
-    "educacion": "adult education classroom",
+    "salud": "nursing CPR training mannequin",
+    "tecnologia": "Arduino electronics robot workshop",
+    "automotriz": "automotive repair mechanic garage 2022",
+    "educacion": "classroom adults learning laptops",
     "turismo": "hotel receptionist desk",
     "industriaseguridad": "industrial safety protective equipment",
 }
@@ -61,7 +61,7 @@ def fetch(query):
         if not any(url.lower().split("?")[0].endswith(e) for e in (".jpg",".jpeg",".png",".webp")):
             continue
         title=item.get("title","")
-        if any(w in title.lower() for w in ("logo", "diagram", "map", "icon", "flag", "poster", "screenshot")):
+        if any(w in title.lower() for w in ("logo", "diagram", "map", "icon", "flag", "poster", "screenshot", "world war", "fortepan", "1960", "1944", "1942", "1920", "1930", "1950", "vintage", "historic")):
             continue
         return {
           "url":url,
@@ -74,7 +74,7 @@ def fetch(query):
     return None
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    results={}
+    results=json.loads(CREDITS.read_text(encoding="utf-8")) if CREDITS.exists() else {}
     for sector, search in QUERIES.items():
         try:
             match=fetch(search)
