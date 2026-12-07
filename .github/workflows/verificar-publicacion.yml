@@ -27,7 +27,7 @@ jobs:
                   assert 'id="search"' in html and 'id="cards"' in html, "Falta el buscador"
                   assert 'tracker.metricool.com/resources/be.js' in html, "Falta script Metricool"
                   assert '9a40c4bbab80d05f903a14f7c5243d17' in html, "Hash de Metricool incorrecto"
-                  assert html.count("GTM-PXXN7CVH") >= 2, "Falta el contenedor de Google Tag Manager"
+                  assert "GTM-" not in html, "No debe haber contenedor GTM en la página"
                   assert html.count("G-4L8BYH47Q7") >= 2, "Falta la etiqueta GA4"
                   assert "gtag('config', 'G-4L8BYH47Q7')" in html, "No se configuró el ID GA4"
                   with urlopen(base+"data/creditos-imagenes.json",timeout=20) as r:
@@ -36,7 +36,7 @@ jobs:
                   sample=next(iter(credits.values()))["file"]
                   with urlopen(base+sample,timeout=20) as r:
                       assert r.headers.get("Content-Type","").startswith("image/"), "Foto no disponible"
-                  print("PUBLICADO OK:",len(items),"cursos,",len(credits),"imágenes, Metricool presente en HTML")
+                  print("PUBLICADO OK:",len(items),"cursos,",len(credits),"imágenes, GA4 y Metricool presentes; sin GTM")
                   break
               except Exception as e:
                   print("Intento",attempt,":",str(e))
