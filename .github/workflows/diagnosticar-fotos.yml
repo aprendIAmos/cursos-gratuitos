@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/diagnosticar-fotos.yml'
+      - 'scripts/diagnosticar_fotos.py'
   workflow_dispatch:
 permissions:
   contents: read
