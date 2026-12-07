@@ -39,7 +39,7 @@ try {
   console.log("TRACKER_RESPONSES:",JSON.stringify(responses));
   console.log("EVENT_REQUESTS_FINISHED:",finished.length);
   console.log("JAVASCRIPT_ERRORS:",JSON.stringify(errors));
-  console.log("GTM_PRESENT:",await page.evaluate(() => Boolean(window.google_tag_manager && window.google_tag_manager["GTM-WZWFV5HG"])));
+  console.log("GTM_PRESENT:",await page.evaluate(() => Boolean(window.google_tag_manager && window.google_tag_manager["GTM-PXXN7CVH"])));
   console.log("GA_DATA_LAYER:",JSON.stringify(await page.evaluate(() => (window.dataLayer||[]).slice(0,8).map(item => {try{return JSON.stringify(item).slice(0,350)}catch{return String(item)}}))));
   if (response.status() !== 200) throw Error("La página no respondió 200");
   if (!scripts.some(url=>url.includes("gtag/js?id=G-4L8BYH47Q7"))) throw Error("No se solicitó el script gtag/js");
