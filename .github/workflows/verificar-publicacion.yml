@@ -25,13 +25,15 @@ jobs:
                       html=r.read().decode("utf-8")
                   assert len(items)>=900, f"Catálogo incompleto: {len(items)}"
                   assert 'id="search"' in html and 'id="cards"' in html, "Falta el buscador"
+                  assert 'tracker.metricool.com/resources/be.js' in html, "Falta script Metricool"
+                  assert '9a40c4bbab80d05f903a14f7c5243d17' in html, "Hash de Metricool incorrecto"
                   with urlopen(base+"data/creditos-imagenes.json",timeout=20) as r:
                       credits=json.load(r)
                   assert len(credits)>=10, "Faltan créditos de imágenes"
                   sample=next(iter(credits.values()))["file"]
                   with urlopen(base+sample,timeout=20) as r:
                       assert r.headers.get("Content-Type","").startswith("image/"), "Foto no disponible"
-                  print("PUBLICADO OK:",len(items),"cursos,",len(credits),"imágenes acreditadas, HTML, JSON y foto accesibles vía HTTPS")
+                  print("PUBLICADO OK:",len(items),"cursos,",len(credits),"imágenes, Metricool presente en HTML")
                   break
               except Exception as e:
                   print("Intento",attempt,":",str(e))
