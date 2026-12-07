@@ -11,6 +11,11 @@ try {
   assert.equal(response.status(), 200, "Página HTTP 200");
   await page.locator("#counter").getByText("921 cursos").waitFor({ timeout: 12000 });
   assert.equal(await page.locator(".course-card").count(), 12, "12 fichas iniciales");
+  const images = page.locator(".course-card .card-cover img");
+  assert((await images.count()) >= 10, "Fotos en al menos diez tarjetas iniciales");
+  const loaded = await images.evaluateAll(list => list.filter(img => img.complete && img.naturalWidth > 0).length);
+  assert(loaded >= 10, "Las fotos de las tarjetas cargan correctamente");
+  console.log("FOTOGRAFÍAS OK:", loaded, "fotos iniciales cargadas");
   await page.locator("#search").fill("carpintero");
   const resultLabel = await page.locator("#counter").innerText();
   assert.match(resultLabel, /^[1-9]\d* cursos?$/, "Búsqueda devuelve resultados");
