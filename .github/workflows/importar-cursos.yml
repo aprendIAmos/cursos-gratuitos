@@ -1,0 +1,48 @@
+name: Importar y verificar catálogo oficial
+on:
+  push:
+    paths:
+      - '.github/workflows/importar-cursos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: importar-cursos
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Importar y validar cursos
+        run: python scripts/importar_cursos.py
+      - name: Validar JSON y enlaces
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlparse
+          courses=json.loads(Path("data/cursos.json").read_text(encoding="utf-8"))
+          assert len(courses)>25
+          assert len({x["id"] for x in courses})==len(courses)
+          for x in courses:
+              assert x["title"] and urlparse(x["url"]).scheme in ("http","https")
+          print("VALIDADO:",len(courses),"cursos, IDs únicos y enlaces con esquema HTTP(S)")
+          PY
+      - name: Guardar catálogo en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cursos.json data/metadata.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "data: actualizar catálogo de Formación Profesional"
+            git push
+          fi
