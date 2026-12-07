@@ -7,6 +7,8 @@ on:
       - 'index.html'
       - 'styles.css'
       - 'data/cursos.json'
+      - 'data/creditos-imagenes.json'
+      - 'assets/sectores/**'
       - 'scripts/probar_web.mjs'
   workflow_dispatch:
 permissions:
