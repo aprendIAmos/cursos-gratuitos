@@ -25,7 +25,13 @@ jobs:
                       html=r.read().decode("utf-8")
                   assert len(items)>=900, f"Catálogo incompleto: {len(items)}"
                   assert 'id="search"' in html and 'id="cards"' in html, "Falta el buscador"
-                  print("PUBLICADO OK:",len(items),"cursos, HTML y JSON accesibles vía HTTPS")
+                  with urlopen(base+"data/creditos-imagenes.json",timeout=20) as r:
+                      credits=json.load(r)
+                  assert len(credits)>=10, "Faltan créditos de imágenes"
+                  sample=next(iter(credits.values()))["file"]
+                  with urlopen(base+sample,timeout=20) as r:
+                      assert r.headers.get("Content-Type","").startswith("image/"), "Foto no disponible"
+                  print("PUBLICADO OK:",len(items),"cursos,",len(credits),"imágenes acreditadas, HTML, JSON y foto accesibles vía HTTPS")
                   break
               except Exception as e:
                   print("Intento",attempt,":",str(e))
