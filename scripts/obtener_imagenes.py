@@ -17,17 +17,17 @@ CREDITS = ROOT / "data" / "creditos-imagenes.json"
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "CursosGratuitos/0.1 (https://github.com/aprendIAmos/cursos-gratuitos; educational image attribution)", "Accept": "application/json"}
 QUERIES = {
-    "informatica": "coding computer laptop programming students 2023",
+    "informatica": "coding workshop",
     "diseno": "graphic design computer studio",
     "construccion": "carpenter woodworking workshop",
-    "administracion": "modern office meeting people laptops",
+    "administracion": "people working on computers office",
     "gastronomia": "cooking culinary school kitchen",
     "energia": "electrician electrical wiring",
     "industria": "industrial manufacturing lathe",
-    "salud": "nursing CPR training mannequin",
-    "tecnologia": "Arduino electronics robot workshop",
-    "automotriz": "automotive repair mechanic garage 2022",
-    "educacion": "classroom adults learning laptops",
+    "salud": "CPR training",
+    "tecnologia": "robotics school",
+    "automotriz": "car mechanic",
+    "educacion": "teachers classroom",
     "turismo": "hotel receptionist desk",
     "industriaseguridad": "industrial safety protective equipment",
 }
