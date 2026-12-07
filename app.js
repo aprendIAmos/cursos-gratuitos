@@ -19,7 +19,11 @@ const elements = {
   reset: document.querySelector("#reset"),
 };
 let allCourses = [];
+let sectorImages = {};
 let visible = PAGE_SIZE;
+function sectorKey(value) {
+  return normalize(value).replace(/[^a-z0-9]/g,"");
+}
 
 function normalize(value) {
   return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -56,7 +60,9 @@ function courseCard(course) {
   const article = document.createElement("article");
   article.className = "course-card";
   const cover = text("div","","card-cover");
-  const photo = validUrl(course.image);
+  const sector = sectorKey(course.category);
+  const picture = sectorImages[sector] || sectorImages[sector === "tecnologia" ? "informatica" : ""] || null;
+  const photo = picture ? "./" + picture.file : validUrl(course.image);
   if (photo) {
     const img = document.createElement("img");
     img.src = photo;
@@ -65,11 +71,13 @@ function courseCard(course) {
     img.referrerPolicy = "no-referrer";
     img.addEventListener("error", () => { img.remove(); cover.append(text("span","✳","card-placeholder")); });
     cover.append(img);
+    cover.append(text("span","Imagen ilustrativa","image-illustrative"));
   } else cover.append(text("span","✳","card-placeholder"));
   const body = text("div","","course-card-body");
   body.append(text("span",course.category || "Formación Profesional","card-category"));
   body.append(text("h3",course.title));
-  body.append(text("p",course.description || "Consultá la información y los requisitos de esta formación en la fuente oficial."));
+  const short = (course.description || "").split(" Cursada:")[0].replace(/^Área: [^.]+\. /,"");
+  body.append(text("p",short || "Consultá la información y los requisitos de esta formación en la fuente oficial."));
   const meta = text("div","","card-meta");
   [course.institution && "⌂  " + course.institution,course.neighborhood && "⌖  " + course.neighborhood,course.modality && "◉  " + course.modality,course.duration && "◷  " + course.duration,course.schedule && "▦  " + course.schedule].filter(Boolean).forEach(value => meta.append(text("span",value)));
   body.append(meta);
@@ -115,6 +123,10 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 (async function load() {
   try {
+    try {
+      const assetsResponse = await fetch("./data/creditos-imagenes.json",{cache:"no-store"});
+      if (assetsResponse.ok) sectorImages = await assetsResponse.json();
+    } catch { sectorImages = {}; }
     const response = await fetch("./data/cursos.json",{cache:"no-store"});
     if (!response.ok) throw new Error("Catálogo no disponible");
     const data = await response.json();
