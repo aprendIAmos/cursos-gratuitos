@@ -14,18 +14,13 @@ permissions:
 jobs:
   navegador:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
       - name: Probar buscador
         run: |
-          python -m http.server 8000 --bind 127.0.0.1 &
+          python3 -m http.server 8000 --bind 127.0.0.1 &
           node scripts/probar_web.mjs
