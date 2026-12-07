@@ -71,15 +71,15 @@ function courseCard(course) {
   body.append(text("h3",course.title));
   body.append(text("p",course.description || "Consultá la información y los requisitos de esta formación en la fuente oficial."));
   const meta = text("div","","card-meta");
-  [course.institution && "⌂  " + course.institution,course.neighborhood && "⌖  " + course.neighborhood,course.modality && "◉  " + course.modality].filter(Boolean).forEach(value => meta.append(text("span",value)));
+  [course.institution && "⌂  " + course.institution,course.neighborhood && "⌖  " + course.neighborhood,course.modality && "◉  " + course.modality,course.duration && "◷  " + course.duration,course.schedule && "▦  " + course.schedule].filter(Boolean).forEach(value => meta.append(text("span",value)));
   body.append(meta);
   const footer = text("div","","card-footer");
-  footer.append(text("span","Formación gratuita","card-free"));
-  const link = text("a","Ver curso ↗");
+  footer.append(text("span",course.status || "Formación Profesional","card-free"));
+  const link = text("a","Consultar inscripción ↗");
   link.href = validUrl(course.url) || SOURCE_URL;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", "Consultar en la fuente oficial: " + course.title);
+  link.setAttribute("aria-label", "Abrir el portal oficial de inscripción para: " + course.title);
   footer.append(link);
   body.append(footer);
   article.append(cover,body);
@@ -127,10 +127,17 @@ document.querySelector("#year").textContent = new Date().getFullYear();
         neighborhood: String(course.neighborhood || "").trim(),
         modality: String(course.modality || "").trim(),
         institution: String(course.institution || "").trim(),
+        duration: String(course.duration || "").trim(),
+        schedule: String(course.schedule || "").trim(),
+        status: String(course.status || "").trim(),
         url: validUrl(course.url) || SOURCE_URL,
         image: validUrl(course.image) || null,
       }));
     ["category","neighborhood","modality","institution"].forEach(key => putOptions(elements[key],key));
+    if (allCourses.length) {
+      elements.notice.hidden = false;
+      elements.notice.textContent = "Información recopilada del catálogo público de CABA. Los enlaces de inscripción pueden llevar al portal general: confirmá allí la disponibilidad, los requisitos y la inscripción de cada curso.";
+    }
     if (!allCourses.length) {
       elements.notice.hidden = false;
       elements.notice.textContent = "Catálogo en preparación: todavía no hay cursos importados y verificados. Podés consultar la oferta vigente desde el portal oficial.";
