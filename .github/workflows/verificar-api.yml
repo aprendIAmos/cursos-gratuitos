@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/verificar-api.yml'
+      - 'scripts/inspeccionar_api.py'
   workflow_dispatch:
 permissions:
   contents: read
