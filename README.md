@@ -46,3 +46,12 @@ El sitio es independiente y **no representa al Gobierno de la Ciudad de Buenos A
 3. Activar las actualizaciones programadas cuando corresponda.
 4. Agregar el seguimiento de Metricool y Google Analytics cuando se obtengan los identificadores correspondientes.
 5. Incorporar imágenes propias o con licencia de uso y mejoras SEO.
+
+
+## Fotografías ilustrativas
+
+Se incorporó una fotografía por sector, según la disponibilidad de imágenes reutilizables en Wikimedia Commons (12 sectores con imagen y cobertura de la categoría Tecnología con una imagen de Informática). El buscador utiliza automáticamente la categoría del registro para mostrar la foto y una etiqueta visible «Imagen ilustrativa». No se afirma que las personas o lugares fotografiados pertenezcan a los centros oficiales.
+
+Los autores, licencias y enlaces a las fuentes de las fotografías están publicados en [Créditos de imágenes](https://aprendiamos.github.io/cursos-gratuitos/creditos.html) y guardados en `data/creditos-imagenes.json`. Las imágenes están alojadas en `assets/sectores/` y no dependen de servicios de imágenes aleatorias.
+
+El script `scripts/obtener_imagenes.py` permite repetir la selección bajo demanda, revisando el resultado y respetando las licencias. Las imágenes no se regeneran a diario.
