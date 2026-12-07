@@ -1,0 +1,19 @@
+name: Verificar API de Formación Profesional
+on:
+  push:
+    paths:
+      - '.github/workflows/verificar-api.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspeccionar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Consultar esquema público
+        run: python scripts/inspeccionar_api.py
