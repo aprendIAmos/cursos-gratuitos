@@ -28,6 +28,8 @@ jobs:
                   assert 'tracker.metricool.com/resources/be.js' in html, "Falta script Metricool"
                   assert '9a40c4bbab80d05f903a14f7c5243d17' in html, "Hash de Metricool incorrecto"
                   assert html.count("GTM-WZWFV5HG") >= 2, "Falta el contenedor de Google Tag Manager"
+                  assert html.count("G-4L8BYH47Q7") >= 2, "Falta la etiqueta GA4"
+                  assert "gtag('config', 'G-4L8BYH47Q7')" in html, "No se configuró el ID GA4"
                   with urlopen(base+"data/creditos-imagenes.json",timeout=20) as r:
                       credits=json.load(r)
                   assert len(credits)>=10, "Faltan créditos de imágenes"
