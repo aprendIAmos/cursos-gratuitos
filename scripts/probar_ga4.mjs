@@ -5,6 +5,8 @@ const browser = await chromium.launch({headless:true});
 const context = await browser.newContext({viewport:{width:1365,height:900}});
 const page = await context.newPage();
 const sent = [];
+const finished = [];
+const responses = [];
 const failures = [];
 const scripts = [];
 const errors = [];
@@ -12,6 +14,15 @@ page.on("request", request => {
   const url=request.url();
   if (/google-analytics\.com\/g\/collect|google-analytics\.com\/collect|analytics\.google\.com\/g\/collect/.test(url)) sent.push({url: url.replace(/(&|\?)cid=[^&]*/g,"$1cid=[redacted]").slice(0,350),method:request.method(),resource:request.resourceType()});
   if (/googletagmanager\.com\/(gtag\/js|gtm\.js)/.test(url)) scripts.push(url);
+});
+page.on("requestfinished", request => {
+  if (request.url().includes("google-analytics.com/g/collect")) finished.push("finished");
+});
+page.on("response", response => {
+  const url=response.url();
+  if (url.includes("google-analytics.com/g/collect") || url.includes("googletagmanager.com/gtm.js") || url.includes("googletagmanager.com/gtag/js")) {
+    responses.push({service:url.split("?")[0],status:response.status()});
+  }
 });
 page.on("requestfailed", request => {
   const url = request.url();
@@ -21,10 +32,12 @@ page.on("pageerror",e=>errors.push(e.message));
 try {
   const response=await page.goto(URL,{waitUntil:"domcontentloaded",timeout:30000});
   console.log("SITE_STATUS:",response.status());
-  await page.waitForTimeout(8500);
+  await page.waitForTimeout(16000);
   console.log("GTM_GA_SCRIPTS:",JSON.stringify(scripts));
   console.log("GA_EVENT_REQUESTS:",JSON.stringify(sent));
   console.log("FAILED_TRACKER_REQUESTS:",JSON.stringify(failures));
+  console.log("TRACKER_RESPONSES:",JSON.stringify(responses));
+  console.log("EVENT_REQUESTS_FINISHED:",finished.length);
   console.log("JAVASCRIPT_ERRORS:",JSON.stringify(errors));
   console.log("GTM_PRESENT:",await page.evaluate(() => Boolean(window.google_tag_manager && window.google_tag_manager["GTM-WZWFV5HG"])));
   console.log("GA_DATA_LAYER:",JSON.stringify(await page.evaluate(() => (window.dataLayer||[]).slice(0,8).map(item => {try{return JSON.stringify(item).slice(0,350)}catch{return String(item)}}))));
