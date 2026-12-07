@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/probar-ga4.yml'
+      - 'scripts/probar_ga4.mjs'
   workflow_dispatch:
 permissions:
   contents: read
