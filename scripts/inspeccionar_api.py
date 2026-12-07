@@ -35,6 +35,12 @@ def summarize(data):
         if data and isinstance(data[0], dict):
             print("Campos del primer registro:", ", ".join(map(str, data[0].keys())))
             print("Campos más frecuentes:", dict(Counter(k for row in data[:100] if isinstance(row, dict) for k in row).most_common(30)))
+            for idx, record in enumerate(data[:3], 1):
+                print(f"REGISTRO {idx}:", json.dumps(record, ensure_ascii=False, default=str)[:4500])
+            for field in ("inscripcion", "disponible", "modalidad", "area", "institucion", "lugar", "sector", "barrio"):
+                samples = [record.get(field) for record in data if isinstance(record, dict) and record.get(field) is not None][:3]
+                print(f"MUESTRAS {field}:", json.dumps(samples, ensure_ascii=False, default=str)[:1000])
+            print("Valores de disponible:", dict(Counter(str(x.get("disponible")) for x in data if isinstance(x, dict)).most_common(10)))
     else:
         print("La respuesta no es una lista ni un objeto JSON.")
 
